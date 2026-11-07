@@ -1,0 +1,14 @@
+[Unit]
+Description=Vigia - agente de mision (poller Pumble, instantaneo)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/kepo
+Environment=MISSION=%h/kepo
+Type=simple
+ExecStart=%h/kepo/vigia-loop.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Kepo Socket Mode listener (Pumble events)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/kepo
+ExecStart=/usr/bin/node %h/kepo/kepo-socket.js
+Restart=always
+RestartSec=3
+Environment=MISSION=%h/kepo
+
+[Install]
+WantedBy=default.target

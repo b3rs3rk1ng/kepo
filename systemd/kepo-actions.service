@@ -1,0 +1,16 @@
+[Unit]
+Description=Kepo deterministic Pumble action executor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/kepo
+ExecStart=/usr/bin/python3 %h/kepo/kepo_action_worker.py
+Restart=always
+RestartSec=3
+UMask=0077
+Environment=MISSION=%h/kepo
+
+[Install]
+WantedBy=default.target
