@@ -96,3 +96,7 @@ There are no GitHub Actions workflows in this repository.
 
 Production credentials, live Pumble behavior and remote deployment must be
 validated in your own environment.
+
+## License
+
+MIT. See `LICENSE`.
